@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaNaD Consulting | سند للاستشارات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Noto+Sans+Arabic:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --navy: #1E3A8A; --gold: #F59E0B; --teal: #0D9488; }
+        body { font-family: 'Outfit', 'Noto Sans Arabic', sans-serif; transition: all 0.3s ease; scroll-behavior: smooth; }
+        [dir="rtl"] { font-family: 'Noto Sans Arabic', 'Outfit', sans-serif; }
+        .chart-container { position: relative; width: 100%; height: 300px; }
+        .ai-glow { box-shadow: 0 0 20px rgba(30, 58, 138, 0.1); border: 1px solid rgba(30, 58, 138, 0.1); }
+        .loading-dots:after { content: ' .'; animation: dots 1.5s steps(5, end) infinite; }
+        @keyframes dots { 0%, 20% { color: rgba(0,0,0,0); text-shadow: .5em 0 0 rgba(0,0,0,0), 1em 0 0 rgba(0,0,0,0); } 40% { color: #1E3A8A; text-shadow: .5em 0 0 rgba(0,0,0,0), 1em 0 0 rgba(0,0,0,0); } 60% { text-shadow: .5em 0 0 #1E3A8A, 1em 0 0 rgba(0,0,0,0); } 80%, 100% { text-shadow: .5em 0 0 #1E3A8A, 1em 0 0 #1E3A8A; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden" id="app-body" dir="ltr">
+
+    <!-- NAVIGATION -->
+    <nav class="bg-white/90 backdrop-blur-lg sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                <div class="w-10 h-10 rounded-lg bg-blue-900 flex items-center justify-center text-white font-black text-xl">S</div>
+                <span class="font-black text-2xl tracking-tighter text-blue-950 uppercase" data-t="brand">SaNaD.</span>
+            </div>
+            
+            <div class="flex items-center space-x-8 rtl:space-x-reverse">
+                <div class="hidden lg:flex space-x-8 rtl:space-x-reverse font-bold text-xs uppercase tracking-[0.2em] text-slate-400">
+                    <a href="#identity" data-t="nav-1" class="hover:text-blue-900">Identity</a>
+                    <a href="#framework" data-t="nav-2" class="hover:text-blue-900">Framework</a>
+                    <a href="#ai" data-t="nav-3" class="hover:text-blue-900">AI Lab</a>
+                </div>
+                <div class="flex bg-slate-100 p-1 rounded-xl shadow-inner">
+                    <button onclick="setLang('en')" id="btn-en" class="px-4 py-2 rounded-lg text-xs font-black transition-all bg-white shadow-sm text-blue-900">EN</button>
+                    <button onclick="setLang('ar')" id="btn-ar" class="px-4 py-2 rounded-lg text-xs font-black transition-all text-slate-400">عربي</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="identity" class="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        <div class="space-y-10">
+            <div class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-700 text-[10px] font-black uppercase tracking-widest" data-t="hero-badge">Strategic Resilience</div>
+            <h1 class="text-7xl font-black text-slate-950 leading-[0.95]" id="hero-h1">
+                The Pillar of <span class="text-blue-800">Support</span>.
+            </h1>
+            <p class="text-xl text-slate-500 leading-relaxed max-w-lg" data-t="hero-p">
+                We empower Marib's SMEs by bridging international standards with deep local expertise. SaNaD is the prop your business builds its legacy upon.
+            </p>
+            <div class="flex space-x-6 rtl:space-x-reverse pt-4">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-[10px] uppercase font-black text-slate-400 mb-1" data-t="stat-1">Experience</p>
+                    <p class="text-2xl font-black text-blue-900">10+ Years</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-[10px] uppercase font-black text-slate-400 mb-1" data-t="stat-2">Local Rate</p>
+                    <p class="text-2xl font-black text-amber-500">1615 YER</p>
+                </div>
+            </div>
+        </div>
+        <div class="relative flex justify-center">
+            <div class="absolute -top-10 -left-10 w-40 h-40 bg-blue-50 rounded-full blur-3xl opacity-50"></div>
+            <div class="bg-white p-12 rounded-[3rem] shadow-2xl border border-slate-100 relative z-10">
+                <canvas id="logo" width="350" height="350" class="w-full h-auto"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- FRAMEWORK -->
+    <section id="framework" class="bg-blue-950 py-32 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-2xl mb-20 rtl:text-right">
+                <h2 class="text-4xl font-black mb-6" data-t="fw-h">The 5-Layer Protocol</h2>
+                <p class="text-blue-200" data-t="fw-p">Our methodology ensures "Big Four" quality for every local engagement.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8" id="fw-grid">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- AI LAB -->
+    <section id="ai" class="max-w-7xl mx-auto px-6 py-32">
+        <div class="bg-white rounded-[3.5rem] overflow-hidden shadow-2xl border border-slate-100 grid grid-cols-1 lg:grid-cols-3">
+            <div class="bg-slate-50 p-12 lg:p-16 border-r border-slate-200 rtl:border-r-0 rtl:border-l">
+                <h2 class="text-3xl font-black text-blue-950 mb-4" data-t="ai-h">AI Strategy Lab</h2>
+                <p class="text-slate-500 mb-10 text-sm" data-t="ai-p">Generate instant "Sanad-certified" reports powered by Gemini.</p>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3" data-t="ai-label">Business Context</label>
+                        <textarea id="ai-input" class="w-full bg-white border border-slate-200 rounded-2xl p-5 text-sm focus:ring-4 focus:ring-blue-100 focus:border-blue-900 transition-all outline-none h-40" placeholder="..."></textarea>
+                    </div>
+                    <button onclick="askAi('strategy')" class="w-full bg-blue-900 text-white font-black py-4 rounded-2xl hover:bg-blue-800 shadow-lg shadow-blue-900/20 transition-all flex items-center justify-center">
+                        <span data-t="btn-1">Generate Strategy</span>
+                    </button>
+                    <button onclick="askAi('risk')" class="w-full border-2 border-slate-200 text-slate-600 font-black py-4 rounded-2xl hover:border-blue-900 hover:text-blue-900 transition-all">
+                        <span data-t="btn-2">Analyze Risk</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-2 p-12 lg:p-16 bg-white relative min-h-[600px]">
+                <div id="ai-welcome" class="absolute inset-0 flex flex-col items-center justify-center text-center p-12 opacity-40">
+                    <div class="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center text-3xl mb-6">✨</div>
+                    <p class="font-bold text-slate-400" data-t="ai-empty">Your Strategic Insight Will Appear Here</p>
+                </div>
+
+                <div id="ai-loader" class="hidden absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center z-20">
+                    <div class="w-12 h-12 border-4 border-blue-900 border-t-transparent rounded-full animate-spin"></div>
+                    <p class="mt-6 font-black text-blue-900 loading-dots" data-t="ai-loading">Consulting Gemini</p>
+                </div>
+
+                <div id="ai-result" class="hidden relative z-10">
+                    <div class="flex justify-between items-center mb-10 pb-6 border-b border-slate-100">
+                        <h3 class="text-2xl font-black text-blue-950" id="res-title">Report</h3>
+                        <button onclick="copyRes()" class="text-[10px] font-black text-blue-600 uppercase tracking-widest hover:text-blue-900" data-t="btn-copy">Copy Text</button>
+                    </div>
+                    <div id="res-body" class="prose prose-blue max-w-none text-slate-700 leading-relaxed space-y-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="max-w-7xl mx-auto px-6 py-32 border-t border-slate-200">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-100">
+                <h4 class="font-black text-lg mb-8" data-t="ch-1">SME Management Maturity (Marib)</h4>
+                <div class="chart-container"><canvas id="c1"></canvas></div>
+            </div>
+            <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-100">
+                <h4 class="font-black text-lg mb-8" data-t="ch-2">Projected Operational Resilience</h4>
+                <div class="chart-container"><canvas id="c2"></canvas></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white py-16 border-t border-slate-100 text-center">
+        <p class="font-black text-blue-950 tracking-widest uppercase mb-4">SaNaD Consulting</p>
+        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-[0.4em]">Expertise • Resilience • Growth</p>
+    </footer>
+
+    <script>
+        const apiKey = "";
+        let lang = 'en';
+
+        const i18n = {
+            en: {
+                brand: "SaNaD.", "nav-1": "Identity", "nav-2": "Framework", "nav-3": "AI Lab",
+                "hero-badge": "Strategic Resilience", "hero-h1": 'The Pillar of <span class="text-blue-800">Support</span>.',
+                "hero-p": "We empower Marib's SMEs by bridging international standards with deep local expertise. SaNaD is the support your business builds upon.",
+                "stat-1": "Experience", "stat-2": "Local Rate", "fw-h": "The 5-Layer Protocol",
+                "fw-p": "Our methodology ensures 'Big Four' quality for local businesses.",
+                "ai-h": "AI Strategy Lab", "ai-p": "Generate instant reports powered by Gemini.",
+                "ai-label": "Business Context", "ai-placeholder": "e.g., A small industrial plant in Marib facing high fuel costs...",
+                "btn-1": "Generate Strategy", "btn-2": "Analyze Risk", "ai-empty": "Strategic Insight Will Appear Here",
+                "ai-loading": "Consulting Gemini", "btn-copy": "Copy Result",
+                "ch-1": "SME Management Maturity (Marib)", "ch-2": "Projected Operational Resilience",
+                layers: [
+                    {n:"01", t:"Data & Financial", d:"Regional financial modeling at YER 1615/$."},
+                    {n:"02", t:"Operational Risk", d:"Mitigating supply chain and market volatility."},
+                    {n:"03", t:"Strategic Mgmt", d:"Advanced SWOT and PESTEL positioning."},
+                    {n:"04", t:"Human Capital", d:"Training and leadership development systems."},
+                    {n:"05", t:"CRM & Trust", d:"Building generational client loyalty."}
+                ],
+                chart: { labels: ["Skilled Trade", "Professional Mgmt", "SaNaD Support"], risk: ["Unconsulted", "With SaNaD"] }
+            },
+            ar: {
+                brand: "سند.", "nav-1": "الهوية", "nav-2": "إطار العمل", "nav-3": "مختبر الذكاء",
+                "hero-badge": "المرونة الاستراتيجية", "hero-h1": 'ركيزة <span class="text-blue-800">الدعم</span> والنجاح.',
+                "hero-p": "نحن نمكن الشركات الصغيرة والمتوسطة في مأرب عبر دمج المعايير الدولية بالخبرة المحلية. 'سند' هو الدعامة التي يبنى عليها نجاحكم.",
+                "stat-1": "الخبرة", "stat-2": "سعر الصرف", "fw-h": "بروتوكول الطبقات الخمس",
+                "fw-p": "منهجيتنا تضمن جودة 'الأربعة الكبار' للاستشارات في مأرب.",
+                "ai-h": "مختبر الاستراتيجية", "ai-p": "توليد تقارير فورية مدعومة بذكاء Gemini.",
+                "ai-label": "سياق العمل", "ai-placeholder": "مثلاً: مصنع صغير في مأرب يعاني من تكاليف الوقود...",
+                "btn-1": "توليد الاستراتيجية", "btn-2": "تحليل المخاطر", "ai-empty": "التقرير الاستراتيجي سيظهر هنا",
+                "ai-loading": "سند يفكر الآن", "btn-copy": "نسخ النص",
+                "ch-1": "نضج الإدارة في مأرب", "ch-2": "توقعات المرونة التشغيلية",
+                layers: [
+                    {n:"٠١", t:"البيانات والمالية", d:"النمذجة المالية بأسعار ١٦١٥ ريال/$."},
+                    {n:"٠٢", t:"المخاطر التشغيلية", d:"تخفيف تقلبات السوق وسلاسل التوريد."},
+                    {n:"٠٣", t:"الإدارة الاستراتيجية", d:"تحليل SWOT و PESTEL المتقدم."},
+                    {n:"٠٤", t:"رأس المال البشري", d:"أنظمة التدريب وتطوير القيادة."},
+                    {n:"٠٥", t:"الولاء والثقة", d:"بناء ولاء العملاء العابر للأجيال."}
+                ],
+                chart: { labels: ["المهارة الفنية", "الإدارة المهنية", "دعم سند"], risk: ["بدون استشارة", "مع سند"] }
+            }
+        };
+
+        function setLang(l) {
+            lang = l;
+            const data = i18n[l];
+            document.getElementById('app-body').dir = l === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('btn-en').className = `px-4 py-2 rounded-lg text-xs font-black transition-all ${l==='en'?'bg-white shadow-sm text-blue-900':'text-slate-400'}`;
+            document.getElementById('btn-ar').className = `px-4 py-2 rounded-lg text-xs font-black transition-all ${l==='ar'?'bg-white shadow-sm text-blue-900':'text-slate-400'}`;
+            
+            document.querySelectorAll('[data-t]').forEach(el => {
+                const key = el.getAttribute('data-t');
+                if(data[key]) el.innerText = data[key];
+            });
+            document.getElementById('hero-h1').innerHTML = data['hero-h1'];
+            document.getElementById('ai-input').placeholder = data['ai-placeholder'];
+            
+            const grid = document.getElementById('fw-grid');
+            grid.innerHTML = data.layers.map(layer => `
+                <div class="p-8 rounded-3xl bg-blue-900/50 border border-blue-800 hover:bg-blue-900 transition-all">
+                    <div class="text-amber-400 text-3xl font-black mb-6">${layer.n}</div>
+                    <h4 class="font-black text-xl mb-4">${layer.t}</h4>
+                    <p class="text-sm text-blue-200 leading-relaxed">${layer.d}</p>
+                </div>
+            `).join('');
+
+            updateCharts();
+            drawLogo();
+        }
+
+        let c1, c2;
+        function updateCharts() {
+            if(c1) c1.destroy(); if(c2) c2.destroy();
+            const data = i18n[lang];
+            const font = lang === 'ar' ? 'Noto Sans Arabic' : 'Outfit';
+            
+            c1 = new Chart(document.getElementById('c1'), {
+                type: 'doughnut',
+                data: { labels: data.chart.labels, datasets: [{ data: [70, 25, 5], backgroundColor: ['#1E3A8A', '#0D9488', '#F59E0B'], borderWidth: 0 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { family: font, weight: 'bold' } } } } }
+            });
+
+            c2 = new Chart(document.getElementById('c2'), {
+                type: 'bar',
+                data: { labels: ["Year 1", "Year 2", "Year 3"], datasets: [
+                    { label: data.chart.risk[0], data: [80, 50, 30], backgroundColor: '#E2E8F0', borderRadius: 10 },
+                    { label: data.chart.risk[1], data: [95, 90, 88], backgroundColor: '#1E3A8A', borderRadius: 10 }
+                ]},
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: { ticks: { font: { family: font } } } }, plugins: { legend: { position: 'bottom', labels: { font: { family: font } } } } }
+            });
+        }
+
+        function drawLogo() {
+            const canvas = document.getElementById('logo');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0,0,350,350);
+            const cx=175, cy=175;
+            // Pillars
+            ctx.fillStyle = '#0D9488'; ctx.fillRect(cx-80, cy-10, 35, 100);
+            ctx.fillStyle = '#1E3A8A'; ctx.fillRect(cx-17, cy-50, 35, 140);
+            ctx.fillStyle = '#F59E0B'; ctx.fillRect(cx+45, cy-90, 35, 180);
+            // Connectivity
+            ctx.strokeStyle = '#1E3A8A'; ctx.lineWidth = 12; ctx.lineCap='round';
+            ctx.beginPath(); ctx.arc(cx, cy+140, 160, Math.PI*1.2, Math.PI*1.8); ctx.stroke();
+            // Sun of Prosperity
+            ctx.fillStyle = '#F59E0B'; ctx.beginPath(); ctx.arc(cx+62, cy-120, 15, 0, Math.PI*2); ctx.fill();
+        }
+
+        async function askAi(task) {
+            const input = document.getElementById('ai-input').value.trim();
+            if(!input) return;
+
+            document.getElementById('ai-welcome').classList.add('hidden');
+            document.getElementById('ai-loader').classList.remove('hidden');
+            document.getElementById('ai-result').classList.add('hidden');
+
+            const sys = lang === 'ar' ? 
+                "أنت المستشار الاستراتيجي لشركة سند في مأرب. قدم تقريراً بالعربية باستخدام إطار سند ذو الخمس طبقات. سعر الصرف ١٦١٥ ريال. استخدم تنسيقاً مهنياً." : 
+                "You are the SaNaD Strategy Engine in Marib. Provide an English report using the 5-layer framework. Rate: 1615 YER/$. Use professional formatting.";
+
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ contents: [{parts:[{text: `Task: ${task}. Content: ${input}`}]}], systemInstruction: {parts:[{text: sys}]} })
+                });
+                const d = await res.json();
+                const out = d.candidates[0].content.parts[0].text;
+                document.getElementById('res-body').innerHTML = out.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+                document.getElementById('ai-loader').classList.add('hidden');
+                document.getElementById('ai-result').classList.remove('hidden');
+            } catch(e) {
+                document.getElementById('ai-loader').classList.add('hidden');
+                alert("API Error. Please check your key.");
+            }
+        }
+
+        function copyRes() {
+            const t = document.getElementById('res-body').innerText;
+            const el = document.createElement('textarea'); el.value = t; document.body.appendChild(el);
+            el.select(); document.execCommand('copy'); document.body.removeChild(el);
+            alert(lang==='ar'?'تم النسخ!':'Copied!');
+        }
+
+        window.onload = () => setLang('en');
+    </script>
+</body>
+</html>
